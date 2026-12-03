@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SpendSmart | Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="brand-icon">S</span> SpendSmart</div>
+    <div class="profile">
+      <div class="avatar" id="avatar">N</div>
+      <div><strong id="sideName">My Account</strong><small>Personal finance</small></div>
+    </div>
+    <nav>
+      <button class="nav active" data-page="dashboard">▦ Dashboard</button>
+      <button class="nav" data-page="transactions">⇄ Transactions</button>
+      <button class="nav" data-page="budgets">◷ Budgets</button>
+      <button class="nav" data-page="analytics">▥ Analytics</button>
+      <button class="nav" data-page="settings">⚙ Settings</button>
+    </nav>
+    <div class="sidebar-tip">✦ Smart money tip<p>Track your spending today to build better habits tomorrow.</p></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu" id="menuBtn" aria-label="Toggle navigation">☰</button>
+      <div><small id="today"></small><h1 id="pageTitle">Dashboard</h1></div>
+      <div class="top-actions">
+        <span id="clock"></span>
+        <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">☾</button>
+      </div>
+    </header>
+
+    <section class="page active" id="dashboard">
+      <div class="welcome">
+        <div><h2>Welcome back, <span id="welcomeName">there</span>! ✨</h2><p>Here's your financial overview.</p></div>
+        <button class="primary" id="addBtn">＋ Add transaction</button>
+      </div>
+
+      <div class="summary-grid">
+        <article class="summary balance"><span>Total balance</span><strong id="balance">₹0</strong><small>Income minus expenses</small></article>
+        <article class="summary"><span>Total income</span><strong class="green" id="income">₹0</strong><small>Money received</small></article>
+        <article class="summary"><span>Total expenses</span><strong class="red" id="expenses">₹0</strong><small>Money spent</small></article>
+        <article class="summary"><span>Budget remaining</span><strong id="remaining">₹0</strong><small id="budgetHint">Monthly budget</small></article>
+        <article class="summary savings"><span>Monthly savings</span><strong id="savings">₹0</strong><small>Income minus expenses</small></article>
+      </div>
+
+      <div class="content-grid">
+        <article class="panel">
+          <div class="panel-title"><div><h3>Income vs Expenses</h3><p>This month's cash flow</p></div></div>
+          <canvas id="flowChart" height="230"></canvas>
+          <div class="legend"><span>🟣 Income</span><span>🟢 Expenses</span></div>
+        </article>
+        <article class="panel">
+          <div class="panel-title"><div><h3>Monthly budget</h3><p>Your spending progress</p></div></div>
+          <div class="budget-circle" id="budgetCircle"><div><strong id="budgetPercent">0%</strong><small>used</small></div></div>
+          <div class="budget-info"><span>Spent <b id="spentText">₹0</b></span><span>Budget <b id="budgetText">₹0</b></span></div>
+          <p id="budgetMessage" class="muted"></p>
+        </article>
+      </div>
+
+      <article class="panel">
+        <div class="panel-title"><div><h3>Recent transactions</h3><p>Your latest activity</p></div><button class="text-btn" data-open="transactions">View all →</button></div>
+        <div class="table-wrap"><table><thead><tr><th>Transaction</th><th>Category</th><th>Date</th><th>Payment</th><th>Amount</th></tr></thead><tbody id="recentRows"></tbody></table></div>
+        <p class="empty" id="recentEmpty">No transactions yet. Add your first transaction!</p>
+      </article>
+    </section>
+
+    <section class="page" id="transactions">
+      <div class="page-heading"><div><h2>Transactions</h2><p>Manage your income and expenses.</p></div><button class="primary" id="addBtn2">＋ Add transaction</button></div>
+      <article class="panel">
+        <div class="filters">
+          <input id="search" placeholder="Search transactions..." aria-label="Search transactions">
+          <select id="filterType"><option value="all">All types</option><option value="income">Income</option><option value="expense">Expense</option></select>
+          <select id="filterCategory"><option value="all">All categories</option></select>
+          <select id="sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="high">Highest amount</option><option value="low">Lowest amount</option></select>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>Transaction</th><th>Category</th><th>Date</th><th>Payment</th><th>Amount</th><th>Actions</th></tr></thead><tbody id="allRows"></tbody></table></div>
+        <p class="empty" id="allEmpty">No matching transactions.</p>
+        <div class="table-bottom"><span id="count">0 transactions</span><button class="text-btn" id="csvBtn">↓ Export CSV</button></div>
+      </article>
+    </section>
+
+    <section class="page" id="budgets">
+      <div class="page-heading"><div><h2>Budgets & Savings</h2><p>Plan your money with confidence.</p></div></div>
+      <div class="content-grid">
+        <article class="panel">
+          <h3>Monthly budget</h3><p class="muted">Set your overall spending limit.</p>
+          <label>Budget amount<input id="budgetInput" type="number" min="0" placeholder="Enter monthly budget"></label>
+          <button class="primary" id="saveBudget">Save budget</button>
+          <div class="progress-track"><div id="budgetProgress"></div></div>
+          <p id="budgetStatus" class="muted"></p>
+        </article>
+        <article class="panel">
+          <h3>Savings goal</h3><p class="muted">Set a goal and track your progress.</p>
+          <label>Goal name<input id="goalName" placeholder="e.g. Emergency fund"></label>
+          <label>Target amount<input id="goalTarget" type="number" min="1" placeholder="Target amount"></label>
+          <label>Saved amount<input id="goalSaved" type="number" min="0" placeholder="Amount saved"></label>
+          <button class="primary" id="saveGoal">Save savings goal</button>
+          <p id="goalStatus" class="muted"></p>
+        </article>
+      </div>
+      <article class="panel"><h3>Category spending</h3><div id="categoryBudgets"></div></article>
+    </section>
+
+    <section class="page" id="analytics">
+      <div class="page-heading"><div><h2>Analytics</h2><p>Understand where your money goes.</p></div></div>
+      <div class="content-grid">
+        <article class="panel"><h3>Category-wise expenses</h3><canvas id="categoryChart" height="250"></canvas><div id="categoryLegend" class="category-legend"></div></article>
+        <article class="panel"><h3>Monthly spending trend</h3><canvas id="trendChart" height="250"></canvas></article>
+      </div>
+      <article class="panel"><h3>Financial summary</h3><div class="analytics-stats"><div><small>Average expense</small><strong id="averageExpense">₹0</strong></div><div><small>Largest expense</small><strong id="largestExpense">₹0</strong></div></div></article>
+    </section>
+
+    <section class="page" id="settings">
+      <div class="page-heading"><div><h2>Settings</h2><p>Customize your SpendSmart experience.</p></div></div>
+      <div class="content-grid">
+        <article class="panel">
+          <h3>Profile</h3><label>Your name<input id="nameInput" placeholder="Your name"></label>
+          <button class="primary" id="saveName">Save profile</button>
+        </article>
+        <article class="panel">
+          <h3>Preferences</h3>
+          <label>Currency<select id="currency"><option value="INR">₹ INR - Indian Rupee</option><option value="USD">$ USD - US Dollar</option><option value="EUR">€ EUR - Euro</option><option value="GBP">£ GBP - British Pound</option></select></label>
+          <label>Accent color<select id="accent"><option value="violet">Violet</option><option value="blue">Ocean blue</option><option value="green">Mint green</option><option value="coral">Coral</option></select></label>
+          <button class="secondary" id="toggleTheme">Toggle light / dark mode</button>
+        </article>
+        <article class="panel">
+          <h3>Data management</h3><p class="muted">Your data is stored locally in this browser.</p>
+          <div class="settings-buttons">
+            <button class="secondary" id="backup">Download JSON backup</button>
+            <label class="secondary file-button">Restore JSON backup<input type="file" id="restore" accept=".json,application/json"></label>
+            <button class="secondary" id="demo">Reset demo data</button>
+            <button class="danger" id="clear">Delete all data</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer>SpendSmart · Build better money habits <span>✦</span></footer>
+  </main>
+
+  <div class="modal-backdrop" id="modal" hidden>
+    <form class="modal" id="transactionForm">
+      <div class="modal-heading"><div><small>TRANSACTION DETAILS</small><h2 id="modalTitle">Add transaction</h2></div><button type="button" class="icon-btn" id="closeModal">×</button></div>
+      <input type="hidden" id="editId">
+      <div class="type-switch"><button type="button" class="selected" data-type="expense">↘ Expense</button><button type="button" data-type="income">↗ Income</button></div>
+      <label>Title<input id="txTitle" required maxlength="70" placeholder="e.g. Grocery shopping"></label>
+      <div class="form-row">
+        <label>Amount<input id="txAmount" type="number" min="0.01" step="0.01" required placeholder="0.00"></label>
+        <label>Date<input id="txDate" type="date" required></label>
+      </div>
+      <div class="form-row">
+        <label>Category<select id="txCategory"></select></label>
+        <label>Payment method<select id="txPayment"><option>UPI</option><option>Cash</option><option>Credit Card</option><option>Debit Card</option><option>Bank Transfer</option><option>Other</option></select></label>
+      </div>
+      <label>Notes (optional)<textarea id="txNotes" rows="2" placeholder="Add a description..."></textarea></label>
+      <label class="check"><input type="checkbox" id="txRecurring"> Recurring transaction</label>
+      <div class="modal-actions"><button type="button" class="secondary" id="cancelModal">Cancel</button><button class="primary" type="submit">Save transaction</button></div>
+    </form>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
